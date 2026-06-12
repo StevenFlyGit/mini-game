@@ -1,0 +1,35 @@
+#java
+*.class
+*.war
+
+#maven ignore
+target/
+build/
+
+#eclipse ignore
+.settings/
+.project
+.classpath
+
+#Intellij idea
+.idea/
+*.ipr
+*.iml
+*.iws
+
+#vue&npm
+node_modules/
+
+#Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

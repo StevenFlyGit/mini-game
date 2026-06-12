@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>花园小蛇 | Garden Snake 🌿</title>
+    <meta name="description" content="一个画风清新、音效可爱的极简贪吃蛇网页游戏。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="game-header">
+            <div class="brand">
+                <span class="emoji-logo">🌿</span>
+                <h1>花园小蛇 <span class="subtitle">Garden Snake</span></h1>
+            </div>
+            <div class="score-board">
+                <div class="score-card">
+                    <span class="label">SCORE</span>
+                    <span id="current-score" class="value">000</span>
+                </div>
+                <div class="score-card high-score">
+                    <span class="label">BEST</span>
+                    <span id="high-score" class="value">000</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body Grid -->
+        <main class="game-main">
+            <!-- Left panel: Control settings and instructions -->
+            <section class="side-panel settings-panel">
+                <div class="panel-section">
+                    <h3>游戏选项 Settings</h3>
+                    
+                    <div class="setting-group">
+                        <label>游戏模式 Mode</label>
+                        <div class="radio-toggle-group">
+                            <input type="radio" id="mode-classic" name="game-mode" value="classic" checked>
+                            <label for="mode-classic">经典草地</label>
+                            
+                            <input type="radio" id="mode-garden" name="game-mode" value="garden">
+                            <label for="mode-garden">障碍花园</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>蛇速 Speed</label>
+                        <div class="radio-toggle-group">
+                            <input type="radio" id="speed-easy" name="game-speed" value="easy">
+                            <label for="speed-easy">慢速</label>
+                            
+                            <input type="radio" id="speed-medium" name="game-speed" value="medium" checked>
+                            <label for="speed-medium">中速</label>
+                            
+                            <input type="radio" id="speed-hard" name="game-speed" value="hard">
+                            <label for="speed-hard">快速</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-group sound-setting">
+                        <label for="sound-toggle" class="checkbox-label">
+                            <span>微风音效 Ambient Sound</span>
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span class="custom-toggle"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel-section instructions-panel">
+                    <h3>如何游玩 Guide</h3>
+                    <ul class="guide-list">
+                        <li><span class="key-badge">W</span> <span class="key-badge">A</span> <span class="key-badge">S</span> <span class="key-badge">D</span> 或 <span class="key-badge">↑</span><span class="key-badge">↓</span><span class="key-badge">←</span><span class="key-badge">→</span> 操控方向。</li>
+                        <li><span class="key-badge">Space</span> 可暂停/继续游戏。</li>
+                        <li>避开墙壁和自己的尾巴，收集各种美味的浆果。</li>
+                    </ul>
+                    <div class="berry-legend">
+                        <div class="legend-item"><span class="berry-dot ruby"></span> 樱桃 (10分)</div>
+                        <div class="legend-item"><span class="berry-dot gold"></span> 金杏 (30分，稀有)</div>
+                        <div class="legend-item"><span class="berry-dot blue"></span> 蓝莓 (20分，小幅加速)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center: Game Board Wrapper -->
+            <section class="game-container">
+                <div class="board-wrapper">
+                    <canvas id="game-canvas" width="440" height="440"></canvas>
+                    
+                    <!-- Welcome Overlay -->
+                    <div id="start-overlay" class="overlay active">
+                        <div class="overlay-content">
+                            <div class="overlay-icon">🐍</div>
+                            <h2>开始探索花园</h2>
+                            <p>在充满清新微风的草地上开始冒险吧！</p>
+                            <button id="start-btn" class="btn btn-primary">开始游戏 Play</button>
+                        </div>
+                    </div>
+
+                    <!-- Pause Overlay -->
+                    <div id="pause-overlay" class="overlay">
+                        <div class="overlay-content">
+                            <div class="overlay-icon">🍃</div>
+                            <h2>游戏已暂停</h2>
+                            <p>深呼吸，休息一下...</p>
+                            <button id="resume-btn" class="btn btn-primary">继续游戏 Resume</button>
+                        </div>
+                    </div>
+
+                    <!-- Game Over Overlay -->
+                    <div id="game-over-overlay" class="overlay">
+                        <div class="overlay-content">
+                            <div class="overlay-icon">🍂</div>
+                            <h2>碰壁啦！Game Over</h2>
+                            <p>得分：<span id="final-score" class="highlight-score">0</span></p>
+                            <div id="new-record-tag" class="new-record">🎉 新纪录！</div>
+                            <button id="restart-btn" class="btn btn-primary">再来一局 Play Again</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer controllers for Desktop Pause -->
+                <div class="game-controls">
+                    <button id="action-btn" class="btn btn-secondary">暂停 Pause</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Virtual Controller for Touch Devices -->
+        <div class="virtual-controller">
+            <div class="d-pad">
+                <button id="pad-up" class="pad-btn pad-up">▲</button>
+                <div class="d-pad-row">
+                    <button id="pad-left" class="pad-btn pad-left">◀</button>
+                    <div class="pad-center"></div>
+                    <button id="pad-right" class="pad-btn pad-right">▶</button>
+                </div>
+                <button id="pad-down" class="pad-btn pad-down">▼</button>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <p>🌿 Garden Snake | 治愈系极简设计 &copy; 2026</p>
+        </footer>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
